@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yanmon 30th Bidding</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="card">
@@ -15,7 +15,7 @@
     <button id="play-button" type="button">Play audio</button>
     <p id="status" class="status" aria-live="polite">Ready</p>
 
-    <audio id="clip" preload="auto" src="{{ url_for('static', filename='audio/' ~ audio_file) }}"></audio>
+    <audio id="clip" preload="auto" src="audio/clip.mp3"></audio>
   </main>
 
   <script>
