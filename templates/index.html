@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanmon 30th Bidding</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Yanmon · 30th</p>
+    <h1>Bidding</h1>
+    <p class="lead">Press the button to play the audio clip stored on this site.</p>
+
+    <button id="play-button" type="button">Play audio</button>
+    <p id="status" class="status" aria-live="polite">Ready</p>
+
+    <audio id="clip" preload="auto" src="{{ url_for('static', filename='audio/' ~ audio_file) }}"></audio>
+  </main>
+
+  <script>
+    const button = document.getElementById("play-button");
+    const clip = document.getElementById("clip");
+    const status = document.getElementById("status");
+
+    button.addEventListener("click", async () => {
+      if (!clip.paused) {
+        clip.pause();
+        clip.currentTime = 0;
+        button.textContent = "Play audio";
+        status.textContent = "Stopped";
+        return;
+      }
+
+      try {
+        await clip.play();
+        button.textContent = "Stop audio";
+        status.textContent = "Playing";
+      } catch (error) {
+        status.textContent = "Could not play the audio clip.";
+      }
+    });
+
+    clip.addEventListener("ended", () => {
+      button.textContent = "Play audio";
+      status.textContent = "Finished";
+    });
+  </script>
+</body>
+</html>
