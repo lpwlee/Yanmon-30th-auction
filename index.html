@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yanmon 30th Bidding</title>
+  <title>Yanmon 30th Auction</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="card">
     <p class="eyebrow">Yanmon · 30th</p>
-    <h1>Bidding</h1>
+    <h1>Auction</h1>
     <p class="lead">Press a button to play that clapping clip.</p>
 
     <div class="buttons">
@@ -74,6 +74,22 @@
     });
 
     stopButton.addEventListener("click", stopPlayback);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.repeat) return;
+      const typing = event.target.closest("input, textarea, select");
+      if (typing) return;
+
+      if (event.code === "Space") {
+        event.preventDefault();
+        stopPlayback();
+        return;
+      }
+
+      const clipIndex = { "1": 0, "2": 1, "3": 2 }[event.key];
+      if (clipIndex === undefined) return;
+      buttons[clipIndex].click();
+    });
 
     clip.addEventListener("ended", () => {
       const name = activeButton ? activeButton.textContent : "clip";
