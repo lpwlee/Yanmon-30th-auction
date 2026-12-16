@@ -78,12 +78,12 @@ button {
 }
 
 kbd {
-  min-width: 1.6em;
-  padding: 2px 8px;
-  border-radius: 8px;
-  font: 700 13px "Segoe UI", sans-serif;
-  text-align: center;
-  background: rgba(0, 0, 0, 0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 700 12px "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  color: #f6efe4;
+  background: #1b140c;
 }
 
 button.is-playing {
@@ -98,7 +98,8 @@ button.is-playing {
 }
 
 #stop-button kbd {
-  background: rgba(226, 177, 90, 0.18);
+  color: #e2b15a;
+  background: rgba(226, 177, 90, 0.16);
 }
 
 button:hover {
