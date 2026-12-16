@@ -10,13 +10,25 @@
   <main class="card">
     <p class="eyebrow">Yanmon · 30th</p>
     <h1>Auction</h1>
-    <p class="lead">Press a button to play that clapping clip.</p>
+    <p class="lead">Press 1, 2, or 3 to play a clip. Press Space to stop.</p>
 
     <div class="buttons">
-      <button type="button" data-src="audio/Clapping-1.mp3">Clapping 1</button>
-      <button type="button" data-src="audio/Clapping-2.mp3">Clapping 2</button>
-      <button type="button" data-src="audio/Clapping-3.mp3">Clapping 3</button>
-      <button id="stop-button" type="button">Stop</button>
+      <button type="button" data-src="audio/Clapping-1.mp3" data-name="Clapping 1">
+        <span>Clapping 1</span>
+        <kbd>1</kbd>
+      </button>
+      <button type="button" data-src="audio/Clapping-2.mp3" data-name="Clapping 2">
+        <span>Clapping 2</span>
+        <kbd>2</kbd>
+      </button>
+      <button type="button" data-src="audio/Clapping-3.mp3" data-name="Clapping 3">
+        <span>Clapping 3</span>
+        <kbd>3</kbd>
+      </button>
+      <button id="stop-button" type="button">
+        <span>Stop</span>
+        <kbd>Space</kbd>
+      </button>
     </div>
     <p id="status" class="status" aria-live="polite">Ready</p>
 
@@ -65,10 +77,10 @@
 
         try {
           await clip.play();
-          status.textContent = "Playing " + button.textContent;
+          status.textContent = "Playing " + button.dataset.name;
         } catch (error) {
           resetButtons();
-          status.textContent = "Could not play " + button.textContent + ".";
+          status.textContent = "Could not play " + button.dataset.name + ".";
         }
       });
     });
@@ -92,7 +104,7 @@
     });
 
     clip.addEventListener("ended", () => {
-      const name = activeButton ? activeButton.textContent : "clip";
+      const name = activeButton ? activeButton.dataset.name : "clip";
       resetButtons();
       status.textContent = name + " finished";
     });
