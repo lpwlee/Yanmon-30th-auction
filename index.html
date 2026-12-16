@@ -10,40 +10,63 @@
   <main class="card">
     <p class="eyebrow">Yanmon · 30th</p>
     <h1>Bidding</h1>
-    <p class="lead">Press the button to play the audio clip stored on this site.</p>
+    <p class="lead">Press a button to play that clapping clip.</p>
 
-    <button id="play-button" type="button">Play audio</button>
+    <div class="buttons">
+      <button type="button" data-src="audio/Clapping-1.mp3">Clapping 1</button>
+      <button type="button" data-src="audio/Clapping-2.mp3">Clapping 2</button>
+      <button type="button" data-src="audio/Clapping-3.mp3">Clapping 3</button>
+    </div>
     <p id="status" class="status" aria-live="polite">Ready</p>
 
-    <audio id="clip" preload="auto" src="audio/clip.mp3"></audio>
+    <audio id="clip" preload="none"></audio>
   </main>
 
   <script>
-    const button = document.getElementById("play-button");
+    const buttons = document.querySelectorAll(".buttons button");
     const clip = document.getElementById("clip");
     const status = document.getElementById("status");
+    let activeButton = null;
 
-    button.addEventListener("click", async () => {
-      if (!clip.paused) {
-        clip.pause();
-        clip.currentTime = 0;
-        button.textContent = "Play audio";
-        status.textContent = "Stopped";
-        return;
-      }
+    function resetButtons() {
+      buttons.forEach((button) => button.classList.remove("is-playing"));
+      activeButton = null;
+    }
 
-      try {
-        await clip.play();
-        button.textContent = "Stop audio";
-        status.textContent = "Playing";
-      } catch (error) {
-        status.textContent = "Could not play the audio clip.";
-      }
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const sameClip = activeButton === button && !clip.paused;
+
+        if (!clip.paused) {
+          clip.pause();
+          clip.currentTime = 0;
+        }
+
+        if (sameClip) {
+          resetButtons();
+          status.textContent = "Stopped";
+          return;
+        }
+
+        resetButtons();
+        clip.src = button.dataset.src;
+        activeButton = button;
+        button.classList.add("is-playing");
+
+        try {
+          await clip.play();
+          status.textContent = "Playing " + button.textContent;
+        } catch (error) {
+          resetButtons();
+          status.textContent = "Could not play " + button.textContent + ".";
+        }
+      });
     });
 
     clip.addEventListener("ended", () => {
-      button.textContent = "Play audio";
-      status.textContent = "Finished";
+      const name = activeButton ? activeButton.textContent : "clip";
+      resetButtons();
+      status.textContent = name + " finished";
     });
   </script>
 </body>

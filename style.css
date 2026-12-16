@@ -57,6 +57,11 @@ h1 {
   line-height: 1.5;
 }
 
+.buttons {
+  display: grid;
+  gap: 12px;
+}
+
 button {
   width: 100%;
   border: 0;
@@ -66,6 +71,11 @@ button {
   color: #1b140c;
   background: linear-gradient(180deg, var(--gold), var(--gold-deep));
   cursor: pointer;
+}
+
+button.is-playing {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 button:hover {
