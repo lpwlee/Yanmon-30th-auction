@@ -16,6 +16,7 @@
       <button type="button" data-src="audio/Clapping-1.mp3">Clapping 1</button>
       <button type="button" data-src="audio/Clapping-2.mp3">Clapping 2</button>
       <button type="button" data-src="audio/Clapping-3.mp3">Clapping 3</button>
+      <button id="stop-button" type="button">Stop</button>
     </div>
     <p id="status" class="status" aria-live="polite">Ready</p>
 
@@ -23,14 +24,23 @@
   </main>
 
   <script>
-    const buttons = document.querySelectorAll(".buttons button");
+    const buttons = document.querySelectorAll(".buttons button[data-src]");
     const clip = document.getElementById("clip");
     const status = document.getElementById("status");
     let activeButton = null;
 
+    const stopButton = document.getElementById("stop-button");
+
     function resetButtons() {
       buttons.forEach((button) => button.classList.remove("is-playing"));
       activeButton = null;
+    }
+
+    function stopPlayback() {
+      clip.pause();
+      clip.currentTime = 0;
+      resetButtons();
+      status.textContent = "Stopped";
     }
 
     buttons.forEach((button) => {
@@ -62,6 +72,8 @@
         }
       });
     });
+
+    stopButton.addEventListener("click", stopPlayback);
 
     clip.addEventListener("ended", () => {
       const name = activeButton ? activeButton.textContent : "clip";

@@ -78,6 +78,12 @@ button.is-playing {
   outline-offset: 3px;
 }
 
+#stop-button {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(226, 177, 90, 0.55);
+}
+
 button:hover {
   filter: brightness(1.06);
 }
